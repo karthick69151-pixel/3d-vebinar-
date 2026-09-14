@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Content Strategy - Creator Growth Agency</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #060e20;
+            --bg-card: #131b2e;
+            --bg-input: #171f33;
+            --bg-section: #131b2e;
+            --text-primary: #dae2fd;
+            --text-secondary: #c7c4d7;
+            --text-muted: #908fa0;
+            --accent-blue: #8083ff;
+            --accent-dark-blue: #0566d9;
+            --accent-purple: #7c87f3;
+            --accent-light: #e1e0ff;
+            --border-light: #c0c1ff;
+            --success: #34d399;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            background: linear-gradient(135deg, #060e20 0%, #0a1530 100%);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            position: relative;
+            padding: 60px 20px 100px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -48px;
+            left: 25%;
+            right: 42.57%;
+            height: 384px;
+            background: rgba(192, 193, 255, 0.1);
+            filter: blur(32px);
+            border-radius: 9999px;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 192px;
+            left: 47.97%;
+            right: 25%;
+            height: 320px;
+            background: rgba(5, 102, 217, 0.15);
+            filter: blur(32px);
+            border-radius: 9999px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .trust-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #222a3d;
+            padding: 8px 16px;
+            border-radius: 9999px;
+            font-size: 13px;
+            width: fit-content;
+            text-transform: uppercase;
+            letter-spacing: 0.275px;
+            color: #adc6ff;
+        }
+
+        .trust-badge span:first-child {
+            font-size: 16px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.25;
+            color: #dae2fd;
+            letter-spacing: -1.2px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #c0c1ff, #e1e0ff, #adc6ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: #c7c4d7;
+            line-height: 1.6;
+            max-width: 500px;
+            letter-spacing: -0.18px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #8083ff;
+            color: #0d0096;
+            box-shadow: 0 0 12px rgba(128, 131, 255, 0.45);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(128, 131, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: #222a3d;
+            color: #dae2fd;
+        }
+
+        .btn-secondary:hover {
+            background: #2a3347;
+        }
+
+        .social-proof {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            margin-top: 16px;
+        }
+
+        .avatars {
+            display: flex;
+            margin-right: -10px;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 3px solid var(--bg-dark);
+            background: linear-gradient(135deg, #8083ff, #0566d9);
+            flex-shrink: 0;
+        }
+
+        .rating-text {
+            font-size: 11px;
+            color: #c7c4d7;
+            letter-spacing: 0.66px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        /* Hero Right - Card */
+        .hero-right {
+            background: #131b2e;
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+
+        .hero-right::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #c0c1ff, #0566d9, #7c87f3);
+            border-radius: 16px 16px 0 0;
+        }
+
+        .video-preview {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #060e20;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .play-button {
+            width: 56px;
+            height: 56px;
+            background: #8083ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 24px rgba(128, 131, 255, 0.6);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(11, 19, 38, 0.8);
+            backdrop-filter: blur(6px);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            color: #dae2fd;
+            letter-spacing: 0.66px;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: #34d399;
+            border-radius: 50%;
+        }
+
+        /* ============ ACHIEVEMENTS SECTION ============ */
+        .achievements {
+            padding: 104px 20px 64px;
+            text-align: center;
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+        }
+
+        .section-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.65px;
+            color: #adc6ff;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            color: #dae2fd;
+            letter-spacing: -1.2px;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 15px;
+            color: #c7c4d7;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 24px;
+            border-radius: 16px;
+            text-align: left;
+            position: relative;
+            border-top: 4px solid transparent;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-radius: 16px 16px 0 0;
+        }
+
+        .stat-card:nth-child(1)::before {
+            background: linear-gradient(90deg, #c0c1ff, rgba(192, 193, 255, 0));
+        }
+
+        .stat-card:nth-child(2)::before {
+            background: linear-gradient(90deg, #0566d9, rgba(5, 102, 217, 0));
+        }
+
+        .stat-card:nth-child(3)::before {
+            background: linear-gradient(90deg, #7c87f3, rgba(124, 135, 243, 0));
+        }
+
+        .stat-card:nth-child(4)::before {
+            background: linear-gradient(90deg, #e1e0ff, rgba(225, 224, 255, 0));
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .stat-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #8083ff, #0566d9);
+            border-radius: 6px;
+        }
+
+        .stat-badge {
+            background: rgba(128, 131, 255, 0.2);
+            padding: 4px 8px;
+            border-radius: 9999px;
+            font-size: 11px;
+            color: #c0c1ff;
+            letter-spacing: 0.66px;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #dae2fd;
+            margin-bottom: 8px;
+            letter-spacing: -1.2px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #c7c4d7;
+            letter-spacing: 0.52px;
+            text-transform: uppercase;
+            line-height: 1.4;
+        }
+
+        .quote-banner {
+            background: #171f33;
+            padding: 40px;
+            border-radius: 16px;
+            display: flex;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+            max-width: 100%;
+        }
+
+        .quote-banner::after {
+            content: '';
+            position: absolute;
+            bottom: -47.75px;
+            right: -48px;
+            width: 256px;
+            height: 256px;
+            background: rgba(128, 131, 255, 0.1);
+            border-radius: 9999px;
+            filter: blur(20px);
+            pointer-events: none;
+        }
+
+        .quote-icon {
+            width: 25.5px;
+            height: 22px;
+            flex-shrink: 0;
+            color: #dae2fd;
+            font-size: 24px;
+        }
+
+        .quote-text {
+            font-size: 18px;
+            font-style: italic;
+            color: #dae2fd;
+            line-height: 1.6;
+            letter-spacing: -0.18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============ FORM SECTION ============ */
+        .form-section {
+            background: var(--bg-section);
+            border-radius: 24px;
+            padding: 104px 64px;
+            position: relative;
+            overflow: hidden;
+            margin: 0 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .form-section::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: 0;
+            width: 384px;
+            height: 384px;
+            background: rgba(192, 193, 255, 0.1);
+            border-radius: 9999px;
+            filter: blur(32px);
+            pointer-events: none;
+        }
+
+        .form-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 384px;
+            height: 384px;
+            background: rgba(5, 102, 217, 0.1);
+            border-radius: 9999px;
+            filter: blur(32px);
+            pointer-events: none;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-value-prop {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .roadmap-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.65px;
+            color: #adc6ff;
+            margin-bottom: 12px;
+        }
+
+        .form-heading {
+            font-size: 48px;
+            font-weight: 700;
+            color: #dae2fd;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            letter-spacing: -1.2px;
+        }
+
+        .form-description {
+            font-size: 15px;
+            color: #c7c4d7;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .roadmap-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .roadmap-item {
+            background: #171f33;
+            padding: 16px;
+            border-radius: 12px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .item-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .item-icon.blue { background: #8083ff; }
+        .item-icon.dark-blue { background: #0566d9; }
+        .item-icon.purple { background: #7c87f3; }
+
+        .item-content h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #dae2fd;
+            margin-bottom: 2px;
+        }
+
+        .item-content p {
+            font-size: 13px;
+            color: #c7c4d7;
+        }
+
+        .guarantee-badge {
+            background: #222a3d;
+            padding: 8px;
+            border-radius: 12px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 24px;
+            font-size: 13px;
+            color: #dae2fd;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: #171f33;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.52px;
+            color: #c7c4d7;
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px 15px;
+            background: var(--bg-input);
+            border: none;
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 15px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            transition: background 0.2s;
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-input:focus {
+            outline: none;
+            background: #1a2440;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 14px 24px;
+            background: #8083ff;
+            color: #0d0096;
+            border: none;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            box-shadow: 0 0 12px rgba(128, 131, 255, 0.45);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .form-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(128, 131, 255, 0.6);
+        }
+
+        .form-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .form-privacy {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #c7c4d7;
+        }
+
+        .success-message {
+            display: none;
+            background: #1a3a2a;
+            border-left: 4px solid #34d399;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            color: #34d399;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .error-message {
+            display: none;
+            background: #3a1a1a;
+            border-left: 4px solid #ef4444;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            color: #ef4444;
+            font-size: 14px;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============ TESTIMONIALS SECTION ============ */
+        .testimonials {
+            padding: 104px 20px 64px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .stars {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+
+        .star {
+            color: #fbbf24;
+            font-size: 16px;
+        }
+
+        .testimonial-text {
+            font-size: 18px;
+            color: #dae2fd;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            letter-spacing: -0.18px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8083ff, #0566d9);
+            flex-shrink: 0;
+        }
+
+        .author-info h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #dae2fd;
+        }
+
+        .author-info p {
+            font-size: 13px;
+            color: #c7c4d7;
+        }
+
+        /* ============ FAQ SECTION ============ */
+        .faq {
+            padding: 40px 20px 64px;
+        }
+
+        .faq-container {
+            max-width: 768px;
+            margin: 0 auto;
+        }
+
+        .faq-items {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 48px;
+        }
+
+        .accordion-item {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .accordion-header {
+            padding: 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-card);
+            border: none;
+            width: 100%;
+            font-size: 22px;
+            font-weight: 600;
+            color: #dae2fd;
+            letter-spacing: -0.22px;
+            transition: background 0.2s;
+        }
+
+        .accordion-header:hover {
+            background: #1a2440;
+        }
+
+        .accordion-icon {
+            width: 14px;
+            height: 14px;
+            transition: transform 0.3s;
+        }
+
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .accordion-item.open .accordion-content {
+            max-height: 500px;
+        }
+
+        .accordion-body {
+            padding: 0 24px 24px;
+            color: #c7c4d7;
+            line-height: 1.6;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-section {
+                padding: 64px 32px;
+            }
+
+            .cta-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .form-heading {
+                font-size: 32px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quote-banner {
+                flex-direction: column;
+                padding: 24px;
+            }
+
+            .hero-right {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <!-- Left Column -->
+                <div class="hero-left">
+                    <div class="trust-badge">
+                        <span>⚡</span>
+                        <span>Scaled 50+ Top Creators & Personal Brands</span>
+                    </div>
+
+                    <h1>Turn Your Raw Ideas into <span class="gradient-text">High-Impact Video Content</span> That Actually Grows Your Audience</h1>
+
+                    <p class="hero-subtitle">We help creators and personal brands scale from zero to industry leaders through end-to-end strategy, sharp scripting, and full-service video management.</p>
+
+                    <div class="cta-group">
+                        <button class="btn btn-primary">
+                            Book Your Strategy Call
+                            <span>→</span>
+                        </button>
+                        <button class="btn btn-secondary">
+                            <span>▶</span>
+                            View Our Work
+                        </button>
+                    </div>
+
+                    <div class="social-proof">
+                        <div class="avatars">
+                            <div class="avatar"></div>
+                            <div class="avatar"></div>
+                            <div class="avatar"></div>
+                            <div class="avatar"></div>
+                        </div>
+                        <div class="rating-text">
+                            <div>⭐⭐⭐⭐⭐</div>
+                            <div>Trusted by 50+ growing creators • 4.9/5 Rating</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Card -->
+                <div class="hero-right">
+                    <div class="video-preview">
+                        <div class="play-button">
+                            <span style="color: white; font-size: 20px;">▶</span>
+                        </div>
+                        <div class="badge">
+                            <div class="badge-dot"></div>
+                            <span>+340% Watch Time</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS SECTION -->
+    <section class="achievements">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Social Proof & Track Record</span>
+                <h2 class="section-title">Engineered for Exponential Channel Growth</h2>
+                <p class="section-subtitle">Predictable metrics built on analytical retention modeling, systematic scripting, and high-frequency content production.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon"></div>
+                        <span class="stat-badge">Views</span>
+                    </div>
+                    <div class="stat-number">50M+</div>
+                    <div class="stat-label">Total Organic Views Generated</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon"></div>
+                        <span class="stat-badge">Audience</span>
+                    </div>
+                    <div class="stat-number">100K+</div>
+                    <div class="stat-label">Subscribers Grown Across Channels</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon"></div>
+                        <span class="stat-badge">Output</span>
+                    </div>
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">High-Converting Scripts Written</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon"></div>
+                        <span class="stat-badge">Loyalty</span>
+                    </div>
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Client Long-Term Retention Rate</div>
+                </div>
+            </div>
+
+            <div class="quote-banner">
+                <div class="quote-icon">❝</div>
+                <p class="quote-text">Building a loyal audience isn't about luck—it's about repeatable systems. We've refined a production framework that takes you from staring at a blank page to consistently pumping out videos that hook viewers, boost watch time, and drive action.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM SECTION -->
+    <section class="form-section">
+        <div class="container">
+            <div class="form-grid">
+                <!-- Left Column -->
+                <div class="form-value-prop">
+                    <div>
+                        <div class="roadmap-title">Free Strategic Audit</div>
+                        <h2 class="form-heading">Ready to Turn Your Channel Into a Growth Engine?</h2>
+                        <p class="form-description">Fill out the form to get a custom video strategy roadmap tailored to your exact brand, audience niche, and monetization goals.</p>
+
+                        <div class="roadmap-items">
+                            <div class="roadmap-item">
+                                <div class="item-icon blue">✓</div>
+                                <div class="item-content">
+                                    <h4>3-Month Channel Growth Blueprint</h4>
+                                    <p>Custom timeline mapping out posting schedules, keyword clusters, and format testing.</p>
+                                </div>
+                            </div>
+
+                            <div class="roadmap-item">
+                                <div class="item-icon dark-blue">✓</div>
+                                <div class="item-content">
+                                    <h4>10 Custom High-Retention Hook Ideas</h4>
+                                    <p>High-curiosity intro scripts formulated directly for your specific audience niche.</p>
+                                </div>
+                            </div>
+
+                            <div class="roadmap-item">
+                                <div class="item-icon purple">✓</div>
+                                <div class="item-content">
+                                    <h4>Full Production Workflow Audit</h4>
+                                    <p>Eliminate filming friction and reclaim 10+ hours every single week.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="guarantee-badge">
+                        <span>✓</span>
+                        <span>100% Free Strategy Session • No hard sell, pure actionable insight.</span>
+                    </div>
+                </div>
+
+                <!-- Right Column - Form -->
+                <div class="form-card">
+                    <form id="contactForm">
+                        <div id="successMessage" class="success-message">
+                            ✓ <strong>Success!</strong> Your data has been saved. We'll reach out within 24 hours. Check your email.
+                        </div>
+                        <div id="errorMessage" class="error-message">
+                            ✗ Please fill in all fields (Name, Email, Phone).
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="name" class="form-input" placeholder="e.g. David Vance" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" id="email" class="form-input" placeholder="david@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" id="phone" class="form-input" placeholder="+1 (555) 123-4567" required>
+                        </div>
+
+                        <button type="submit" class="form-submit">
+                            Get My Free Content Roadmap
+                            <span>→</span>
+                        </button>
+
+                        <div class="form-privacy">
+                            <span>✓</span>
+                            <span>Your information is private. We respond within 24 hours.</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Real Creator Impact</span>
+                <h2 class="section-title">Loved by Creators Who Care About Quality</h2>
+                <p class="section-subtitle">Here is what happens when you stop guessing and start running a content strategy that works.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div>
+                        <div class="stars">
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="testimonial-text">"Before working together, I spent 15 hours a week stressing over script ideas and editing. Now, I record for two hours a month, and my channel has tripled in size. The script structure alone changed everything for me."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <h4>Alex R.</h4>
+                            <p>Tech & Productivity Creator (150k Followers)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div>
+                        <div class="stars">
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                            <span class="star">★</span>
+                        </div>
+                        <p class="testimonial-text">"They didn't just edit my videos—they completely revamped how I deliver my content. My retention graphs went straight up, and my last three videos broke channel records."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <h4>Sarah M.</h4>
+                            <p>Business & Finance Creator</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq">
+        <div class="container">
+            <div class="faq-container">
+                <div class="section-header">
+                    <span class="section-label">Answers & Clarity</span>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-subtitle">Everything you need to know about partnering with our production team.</p>
+                </div>
+
+                <div class="faq-items">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>How much of my time will this require?</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                Our streamlined workflow requires just 2-4 hours per month from you. We handle scripting, filming logistics, editing, and optimization. You focus on delivering authentic content—we handle the technical heavy lifting.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Do I need expensive camera gear to start?</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                No. Most successful creators we work with start with just a smartphone and ring light. Our production audit will identify exactly what equipment investments actually move the needle for your content type. We prioritize smart strategy over expensive gear.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>How long does it take to see actual results?</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                Most clients see meaningful improvement in retention and engagement within 30-60 days of implementing our framework. Subscriber growth typically accelerates within 3-4 months as the algorithm rewards consistent, optimized content.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const submitBtn = form.querySelector('.form-submit');
+        const successMsg = document.getElementById('successMessage');
+        const errorMsg = document.getElementById('errorMessage');
+
+        // Load saved data on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('submissions');
+            console.log('Saved submissions:', saved);
+        });
+
+        // Accordion functionality
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                item.classList.toggle('open');
+            });
+        });
+
+        // Form submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            const phone = phoneInput.value.trim();
+
+            // Clear messages
+            successMsg.classList.remove('show');
+            errorMsg.classList.remove('show');
+
+            // Validate
+            if (!name || !email || !phone) {
+                errorMsg.classList.add('show');
+                setTimeout(() => errorMsg.classList.remove('show'), 4000);
+                return;
+            }
+
+            // Disable button
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'Saving...';
+
+            // Create submission object
+            const submission = {
+                timestamp: new Date().toLocaleString(),
+                name,
+                email,
+                phone
+            };
+
+            // Save to localStorage
+            try {
+                let submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+                submissions.push(submission);
+                localStorage.setItem('submissions', JSON.stringify(submissions));
+                
+                // Log to console for verification
+                console.log('✓ Submission saved:', submission);
+                console.log('Total submissions:', submissions.length);
+                
+                // Show success
+                showSuccess();
+                
+            } catch (err) {
+                console.error('Error saving:', err);
+                showError();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Get My Free Content Roadmap <span>→</span>';
+            }
+        });
+
+        function showSuccess() {
+            successMsg.classList.add('show');
+            form.reset();
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Get My Free Content Roadmap <span>→</span>';
+
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 5000);
+        }
+
+        function showError() {
+            errorMsg.classList.add('show');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Get My Free Content Roadmap <span>→</span>';
+
+            setTimeout(() => {
+                errorMsg.classList.remove('show');
+            }, 4000);
+        }
+
+        // Optional: Log all submissions in console
+        window.viewSubmissions = function() {
+            const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+            console.table(submissions);
+            return submissions;
+        };
+        
+        console.log('%c📝 View all submissions anytime by typing: viewSubmissions()', 'color: #8083ff; font-size: 14px; font-weight: bold;');
+    </script>
+</body>
+</html>
